@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ trace.mission_name }} — Trace Report</title>
+<style>
+  :root { --bg: #1a1a2e; --surface: #16213e; --text: #e0e0e0; --accent: #0f3460; --green: #4ecca3; --yellow: #f0c929; --red: #e74c3c; --magenta: #a855f7; --cyan: #06b6d4; --dim: #888; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 2rem; line-height: 1.6; }
+  h1 { font-size: 1.5rem; color: #fff; margin-bottom: 0.25rem; }
+  .subtitle { color: var(--dim); font-size: 0.9rem; margin-bottom: 2rem; }
+  .section { background: var(--surface); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .section h2 { font-size: 1.1rem; color: #fff; margin-bottom: 1rem; border-bottom: 1px solid var(--accent); padding-bottom: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { text-align: left; padding: 0.5rem; color: var(--cyan); border-bottom: 2px solid var(--accent); }
+  td { padding: 0.5rem; border-bottom: 1px solid #ffffff10; }
+  .total-row td { font-weight: bold; padding-top: 0.75rem; border-top: 2px solid var(--accent); border-bottom: none; }
+  .status-success { color: var(--green); }
+  .status-retry { color: var(--yellow); }
+  .status-failure { color: var(--red); }
+  .type-orphan { color: var(--magenta); }
+  .cost { font-family: monospace; }
+  ul.tree { list-style: none; padding-left: 0; }
+  ul.tree ul { list-style: none; padding-left: 1.5rem; border-left: 1px solid #ffffff15; margin-left: 0.5rem; }
+  ul.tree li { padding: 0.3rem 0; font-size: 0.85rem; }
+  .step-id { font-weight: bold; font-family: monospace; font-size: 0.8rem; margin-right: 0.4rem; }
+  .step-role { color: var(--cyan); margin-right: 0.4rem; }
+  .step-model { color: var(--dim); font-size: 0.8rem; margin-right: 0.4rem; }
+</style>
+</head>
+<body>
+<h1>{{ trace.mission_name }}</h1>
+<div class="subtitle">{{ trace.mission_id }} &middot; {{ trace.created_at }}</div>
+
+<div class="section">
+<h2>Step Tree</h2>
+{% macro render_tree(nodes) %}
+<ul class="tree">
+{% for node in nodes %}
+<li>
+  <span class="step-id">{{ node.id[:12] }}</span>
+  <span class="step-role">{{ node.agent_role }}</span>
+  <span class="step-model">{{ node.model }}</span>
+  <span class="status-{{ node.status }}">{{ node.status }}</span>
+  <span class="cost">${{ "%.4f"|format(node.cost_usd) }}</span>
+  <span style="color:var(--dim);font-size:0.8rem">{{ node.duration_ms }}ms</span>
+  {% if node.children %}{{ render_tree(node.children) }}{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+{{ render_tree(tree_data) }}
+</div>
+
+<div class="section">
+<h2>Cost by Agent Role</h2>
+<table>
+<thead><tr><th>Role</th><th>Steps</th><th>Tokens</th><th>Cost (USD)</th></tr></thead>
+<tbody>
+{% for role, data in summary.by_role.items()|sort %}
+<tr><td>{{ role }}</td><td>{{ data.steps }}</td><td>{{ "{:,}".format(data.total_tokens) }}</td><td class="cost">${{ "%.4f"|format(data.total_cost) }}</td></tr>
+{% endfor %}
+<tr class="total-row"><td>Total</td><td></td><td></td><td class="cost">${{ "%.4f"|format(summary.grand_total) }}</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section">
+<h2>Cost by Model</h2>
+<table>
+<thead><tr><th>Model</th><th>Steps</th><th>Tokens</th><th>Cost (USD)</th></tr></thead>
+<tbody>
+{% for model, data in summary.by_model.items()|sort %}
+<tr><td>{{ model }}</td><td>{{ data.steps }}</td><td>{{ "{:,}".format(data.total_tokens) }}</td><td class="cost">${{ "%.4f"|format(data.total_cost) }}</td></tr>
+{% endfor %}
+<tr class="total-row"><td>Total</td><td></td><td></td><td class="cost">${{ "%.4f"|format(summary.grand_total) }}</td></tr>
+</tbody>
+</table>
+</div>
+
+{% if waste %}
+<div class="section">
+<h2>Waste Highlights</h2>
+<table>
+<thead><tr><th>Type</th><th>Step ID</th><th>Role</th><th>Model</th><th>Cost (USD)</th><th>Notes</th></tr></thead>
+<tbody>
+{% for h in waste %}
+<tr>
+<td class="{% if h.type == 'retry' %}status-retry{% elif h.type == 'failure' %}status-failure{% else %}type-orphan{% endif %}">{{ h.type }}</td>
+<td class="step-id">{{ h.step_id[:12] }}</td>
+<td>{{ h.agent_role }}</td>
+<td style="color:var(--dim)">{{ h.model }}</td>
+<td class="cost" style="color:var(--red)">${{ "%.4f"|format(h.cost_usd) }}</td>
+<td>{{ h.notes }}</td>
+</tr>
+{% endfor %}
+<tr class="total-row"><td>Total waste</td><td></td><td></td><td></td><td class="cost" style="color:var(--red)">${{ "%.4f"|format(waste_total) }}</td><td></td></tr>
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="section"><h2>Waste Highlights</h2><p style="color:var(--green)">No waste detected.</p></div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+[console_scripts]
+trace = trace_viewer.cli:app
