@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Classification Mission — Trace Report</title>
+<style>
+  :root { --bg: #1a1a2e; --surface: #16213e; --text: #e0e0e0; --accent: #0f3460; --green: #4ecca3; --yellow: #f0c929; --red: #e74c3c; --magenta: #a855f7; --cyan: #06b6d4; --dim: #888; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 2rem; line-height: 1.6; }
+  h1 { font-size: 1.5rem; color: #fff; margin-bottom: 0.25rem; }
+  .subtitle { color: var(--dim); font-size: 0.9rem; margin-bottom: 2rem; }
+  .section { background: var(--surface); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .section h2 { font-size: 1.1rem; color: #fff; margin-bottom: 1rem; border-bottom: 1px solid var(--accent); padding-bottom: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { text-align: left; padding: 0.5rem; color: var(--cyan); border-bottom: 2px solid var(--accent); }
+  td { padding: 0.5rem; border-bottom: 1px solid #ffffff10; }
+  .total-row td { font-weight: bold; padding-top: 0.75rem; border-top: 2px solid var(--accent); border-bottom: none; }
+  .status-success { color: var(--green); }
+  .status-retry { color: var(--yellow); }
+  .status-failure { color: var(--red); }
+  .type-orphan { color: var(--magenta); }
+  .cost { font-family: monospace; }
+  ul.tree { list-style: none; padding-left: 0; }
+  ul.tree ul { list-style: none; padding-left: 1.5rem; border-left: 1px solid #ffffff15; margin-left: 0.5rem; }
+  ul.tree li { padding: 0.3rem 0; font-size: 0.85rem; }
+  .step-id { font-weight: bold; font-family: monospace; font-size: 0.8rem; margin-right: 0.4rem; }
+  .step-role { color: var(--cyan); margin-right: 0.4rem; }
+  .step-model { color: var(--dim); font-size: 0.8rem; margin-right: 0.4rem; }
+</style>
+</head>
+<body>
+<h1>Demo Classification Mission</h1>
+<div class="subtitle">M-DEMO-001 &middot; 2026-03-22T14:00:00Z</div>
+
+<div class="section">
+<h2>Step Tree</h2>
+
+
+<ul class="tree">
+
+<li>
+  <span class="step-id">step-001-orc</span>
+  <span class="step-role">orchestrator</span>
+  <span class="step-model">claude-opus</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0960</span>
+  <span style="color:var(--dim);font-size:0.8rem">3200ms</span>
+  
+<ul class="tree">
+
+<li>
+  <span class="step-id">step-002-cla</span>
+  <span class="step-role">classifier</span>
+  <span class="step-model">claude-sonnet</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0285</span>
+  <span style="color:var(--dim);font-size:0.8rem">4500ms</span>
+  
+<ul class="tree">
+
+<li>
+  <span class="step-id">step-005-val</span>
+  <span class="step-role">validator</span>
+  <span class="step-model">gemini-2.5-flash</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0003</span>
+  <span style="color:var(--dim);font-size:0.8rem">1200ms</span>
+  
+<ul class="tree">
+
+<li>
+  <span class="step-id">step-007-sco</span>
+  <span class="step-role">scorer</span>
+  <span class="step-model">gpt-5.4-mini</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0003</span>
+  <span style="color:var(--dim);font-size:0.8rem">600ms</span>
+  
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+  <span class="step-id">step-003-cla</span>
+  <span class="step-role">classifier</span>
+  <span class="step-model">claude-sonnet</span>
+  <span class="status-retry">retry</span>
+  <span class="cost">$0.0261</span>
+  <span style="color:var(--dim);font-size:0.8rem">5100ms</span>
+  
+</li>
+
+<li>
+  <span class="step-id">step-004-cla</span>
+  <span class="step-role">classifier</span>
+  <span class="step-model">claude-sonnet</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0261</span>
+  <span style="color:var(--dim);font-size:0.8rem">4200ms</span>
+  
+<ul class="tree">
+
+<li>
+  <span class="step-id">step-006-val</span>
+  <span class="step-role">validator</span>
+  <span class="step-model">gemini-2.5-flash</span>
+  <span class="status-failure">failure</span>
+  <span class="cost">$0.0003</span>
+  <span style="color:var(--dim);font-size:0.8rem">800ms</span>
+  
+</li>
+
+</ul>
+
+</li>
+
+<li>
+  <span class="step-id">step-008-sum</span>
+  <span class="step-role">summarizer</span>
+  <span class="step-model">claude-haiku</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0013</span>
+  <span style="color:var(--dim);font-size:0.8rem">1800ms</span>
+  
+<ul class="tree">
+
+<li>
+  <span class="step-id">step-009-rep</span>
+  <span class="step-role">reporter</span>
+  <span class="step-model">claude-haiku</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0010</span>
+  <span style="color:var(--dim);font-size:0.8rem">1400ms</span>
+  
+</li>
+
+</ul>
+
+</li>
+
+<li>
+  <span class="step-id">step-010-arc</span>
+  <span class="step-role">archiver</span>
+  <span class="step-model">gpt-5.4-mini</span>
+  <span class="status-success">success</span>
+  <span class="cost">$0.0002</span>
+  <span style="color:var(--dim);font-size:0.8rem">400ms</span>
+  
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+<h2>Cost by Agent Role</h2>
+<table>
+<thead><tr><th>Role</th><th>Steps</th><th>Tokens</th><th>Cost (USD)</th></tr></thead>
+<tbody>
+
+<tr><td>archiver</td><td>1</td><td>800</td><td class="cost">$0.0002</td></tr>
+
+<tr><td>classifier</td><td>3</td><td>13,300</td><td class="cost">$0.0807</td></tr>
+
+<tr><td>orchestrator</td><td>1</td><td>3,200</td><td class="cost">$0.0960</td></tr>
+
+<tr><td>reporter</td><td>1</td><td>2,000</td><td class="cost">$0.0010</td></tr>
+
+<tr><td>scorer</td><td>1</td><td>1,200</td><td class="cost">$0.0003</td></tr>
+
+<tr><td>summarizer</td><td>1</td><td>2,600</td><td class="cost">$0.0013</td></tr>
+
+<tr><td>validator</td><td>2</td><td>4,400</td><td class="cost">$0.0005</td></tr>
+
+<tr class="total-row"><td>Total</td><td></td><td></td><td class="cost">$0.1800</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section">
+<h2>Cost by Model</h2>
+<table>
+<thead><tr><th>Model</th><th>Steps</th><th>Tokens</th><th>Cost (USD)</th></tr></thead>
+<tbody>
+
+<tr><td>claude-haiku</td><td>2</td><td>4,600</td><td class="cost">$0.0023</td></tr>
+
+<tr><td>claude-opus</td><td>1</td><td>3,200</td><td class="cost">$0.0960</td></tr>
+
+<tr><td>claude-sonnet</td><td>3</td><td>13,300</td><td class="cost">$0.0807</td></tr>
+
+<tr><td>gemini-2.5-flash</td><td>2</td><td>4,400</td><td class="cost">$0.0005</td></tr>
+
+<tr><td>gpt-5.4-mini</td><td>2</td><td>2,000</td><td class="cost">$0.0005</td></tr>
+
+<tr class="total-row"><td>Total</td><td></td><td></td><td class="cost">$0.1800</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="section">
+<h2>Waste Highlights</h2>
+<table>
+<thead><tr><th>Type</th><th>Step ID</th><th>Role</th><th>Model</th><th>Cost (USD)</th><th>Notes</th></tr></thead>
+<tbody>
+
+<tr>
+<td class="status-retry">retry</td>
+<td class="step-id">step-003-cla</td>
+<td>classifier</td>
+<td style="color:var(--dim)">claude-sonnet</td>
+<td class="cost" style="color:var(--red)">$0.0261</td>
+<td>Batch 2 — rate limited, retrying</td>
+</tr>
+
+<tr>
+<td class="status-failure">failure</td>
+<td class="step-id">step-006-val</td>
+<td>validator</td>
+<td style="color:var(--dim)">gemini-2.5-flash</td>
+<td class="cost" style="color:var(--red)">$0.0003</td>
+<td>Schema mismatch on batch 2 output</td>
+</tr>
+
+<tr class="total-row"><td>Total waste</td><td></td><td></td><td></td><td class="cost" style="color:var(--red)">$0.0264</td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+
+</body>
+</html>

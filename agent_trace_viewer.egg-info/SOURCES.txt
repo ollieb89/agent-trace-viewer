@@ -1,3 +1,4 @@
+LICENSE
 README.md
 pyproject.toml
 agent_trace_viewer.egg-info/PKG-INFO
@@ -6,6 +7,9 @@ agent_trace_viewer.egg-info/dependency_links.txt
 agent_trace_viewer.egg-info/entry_points.txt
 agent_trace_viewer.egg-info/requires.txt
 agent_trace_viewer.egg-info/top_level.txt
+tests/test_analyzers.py
+tests/test_loader.py
+tests/test_pricing.py
 trace_viewer/__init__.py
 trace_viewer/analyzers.py
 trace_viewer/cli.py
